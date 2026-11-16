@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Invoice - Flowchart Presentasi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #0a0e27;
+      --card: #1a1f3a;
+      --card-hover: #252b4a;
+      --border: #2d3555;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--border);
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    
+    .header .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    /* SECTION */
+    .section {
+      margin-bottom: 60px;
+    }
+    
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .section-title .icon {
+      font-size: 2rem;
+    }
+    
+    /* TOP PIPELINE (5 STEPS HORIZONTAL) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .pipe-step {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .pipe-step:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    }
+    
+    .pipe-step.output-step {
+      border-color: var(--success);
+      background: linear-gradient(135deg, var(--card) 0%, rgba(16, 185, 129, 0.1) 100%);
+    }
+    
+    .pipe-step.output-step:hover {
+      border-color: var(--success);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+    
+    .pipe-number {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    
+    .output-step .pipe-number {
+      background: var(--success);
+    }
+    
+    .pipe-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    
+    .pipe-step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    
+    .pipe-step .tech {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+    
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    
+    .highlight-box strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    
+    /* FLOW CARDS (MODUL WEBSITE) */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    
+    .flow-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .flow-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .flow-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    
+    .flow-card:hover::before {
+      opacity: 1;
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .card-description {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    
+    .card-features {
+      list-style: none;
+    }
+    
+    .card-features li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    
+    .card-features li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .card-features li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    
+    /* COLOR VARIANTS */
+    .flow-card.invoice { border-color: var(--cyan); }
+    .flow-card.invoice:hover { border-color: var(--cyan); box-shadow: 0 12px 32px rgba(6, 182, 212, 0.3); }
+    .flow-card.invoice::before { background: linear-gradient(90deg, var(--cyan), var(--accent)); }
+    
+    .flow-card.sillo { border-color: var(--pink); }
+    .flow-card.sillo:hover { border-color: var(--pink); box-shadow: 0 12px 32px rgba(236, 72, 153, 0.3); }
+    .flow-card.sillo::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+    
+    .flow-card.company { border-color: var(--success); }
+    .flow-card.company:hover { border-color: var(--success); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.3); }
+    .flow-card.company::before { background: linear-gradient(90deg, var(--success), var(--cyan)); }
+    
+    .flow-card.users { border-color: var(--purple); }
+    .flow-card.users:hover { border-color: var(--purple); box-shadow: 0 12px 32px rgba(168, 85, 247, 0.3); }
+    .flow-card.users::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+    
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.8rem; }
+      .section-title { font-size: 1.4rem; }
+      .pipeline { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr; }
+    }
+    
+    /* PRINT BUTTON */
+    .action-bar {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+    }
+    
+    @media print {
+      body { background: white; color: black; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Tracking Invoice System</h1>
+      <p class="subtitle">Flowchart & Penjelasan Cara Kerja TOP — Sillo Group TBK</p>
+    </div>
+    
+    <!-- ACTION BAR -->
+    <div class="action-bar">
+      <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <button class="btn" onclick="window.location.href='http://localhost/tracking-invoice/public/'">🌐 Buka Website</button>
+    </div>
+    
+    <!-- BAGIAN 1: CARA KERJA TOP -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">⚙️</span>
+        <span>Cara Kerja TOP (Term of Payment) — Jatuh Tempo Otomatis</span>
+      </div>
+      
+      <div class="pipeline">
+        <!-- Step 1 -->
+        <div class="pipe-step">
+          <div class="pipe-number">1</div>
+          <h3>Input Data</h3>
+          <p>User memasukkan <strong>Tanggal Invoice</strong> dan memilih <strong>TOP</strong> (30 / 45 / 60 Hari Kerja)</p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="pipe-step">
+          <div class="pipe-number">2</div>
+          <h3>Hitung Hari Kerja</h3>
+          <p>Sistem menambahkan <strong>30/45/60 hari kerja efektif</strong> (hanya Senin-Jumat). Sabtu & Minggu tidak dihitung.</p>
+          <span class="tech">BusinessDayCalculator::addBusinessDays()</span>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="pipe-step">
+          <div class="pipe-number">3</div>
+          <h3>Filter Weekend</h3>
+          <p>Jika tanggal jatuh di <strong>Sabtu/Minggu</strong>, geser otomatis ke Senin</p>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="pipe-step">
+          <div class="pipe-number">4</div>
+          <h3>Filter Libur Nasional</h3>
+          <p>Cek database libur dari GitHub <code>maventama/ID_Holidays</code> (cache 24 jam)</p>
+          <span class="tech">HolidayService</span>
+        </div>
+        
+        <!-- Step 5 (Output) -->
+        <div class="pipe-step output-step">
+          <div class="pipe-number">✓</div>
+          <h3>Jatuh Tempo Valid</h3>
+          <p>Tanggal pasti jatuh di <strong>Hari Kerja Efektif</strong> (Senin–Jumat aktif perbankan)</p>
+        </div>
+      </div>
+      
+      <div class="highlight-box">
+        <strong>💡 Keunggulan:</strong> TOP dihitung <strong>hanya hari kerja efektif</strong> (Senin–Jumat). Sabtu & Minggu tidak masuk hitungan sama sekali. Contoh: TOP 30 dari Senin 2 Nov 2026 → jatuh tempo Senin 14 Des 2026. Sistem otomatis skip weekend + libur nasional dari GitHub <code>maventama/ID_Holidays</code> (cache 24 jam).
+      </div>
+    </div>
+    
+    <!-- BAGIAN 2: ALUR UTAMA WEBSITE -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">🧭</span>
+        <span>Alur Utama Aksi Website</span>
+      </div>
+      
+      <div class="flow-grid">
+        
+        <!-- Card 1: Dokumen Jatuh Tempo -->
+        <div class="flow-card invoice">
+          <div class="card-header">
+            <span class="card-icon">📄</span>
+            <h2 class="card-title">Dokumen Jatuh Tempo</h2>
+          </div>
+          <p class="card-description">Manajemen tanda terima faktur & monitoring pembayaran vendor</p>
+          <ul class="card-features">
+            <li><strong>Buat Baru:</strong> Input vendor, No. PO, No. DO, dan daftar barang</li>
+            <li><strong>Auto-Generate:</strong> Nomor TTF otomatis format <code>TTF/KODE/001/VI/2026</code></li>
+            <li><strong>TOP Otomatis:</strong> Kalkulasi jatuh tempo <strong>hanya hari kerja efektif</strong> (Senin-Jumat)</li>
+            <li><strong>Edit AJAX:</strong> Update qty/harga inline tanpa reload halaman</li>
+            <li><strong>Upload Per Baris:</strong> Attach dokumen di setiap item invoice (Faktur, BAST, SPK, Certificate)</li>
+            <li><strong>Cetak A4:</strong> Preview format 9 kolom + terbilang otomatis</li>
+          </ul>
+        </div>
+        
+        <!-- Card 2: Tukar Faktur Sillo -->
+        <div class="flow-card sillo">
+          <div class="card-header">
+            <span class="card-icon">🔄</span>
+            <h2 class="card-title">Tukar Faktur Sillo</h2>
+          </div>
+          <p class="card-description">Integrasi realtime dengan database PT Sillo Maritime Perdana</p>
+          <ul class="card-features">
+            <li><strong>Pencarian Cerdas:</strong> Cari No. PO Sillo via dropdown autocomplete</li>
+            <li><strong>Database Read-Only:</strong> Akses read-only ke <code>laravel.delivery_orders</code> (production)</li>
+            <li><strong>Filter Ketat:</strong> Hanya tampilkan data entitas PT Sillo saja</li>
+            <li><strong>Auto-Append:</strong> No. PO & DO Sillo otomatis masuk ke kolom Keterangan cetak</li>
+          </ul>
+        </div>
+        
+        <!-- Card 3: Data Perusahaan -->
+        <div class="flow-card company">
+          <div class="card-header">
+            <span class="card-icon">🏢</span>
+            <h2 class="card-title">Data Perusahaan</h2>
+          </div>
+          <p class="card-description">Master data entitas anak perusahaan Sillo Group</p>
+          <ul class="card-features">
+            <li><strong>Multi-Entitas:</strong> NMS, SLM, TIP, SSM, SIM, ITN, APT</li>
+            <li><strong>Edit Profil:</strong> Alamat, rekening bank, PIC, nomor telepon</li>
+            <li><strong>Kelola Logo:</strong> Upload & hapus logo resmi untuk kop surat cetak A4</li>
+            <li><strong>Akses Finance:</strong> Role <code>finance-admin</code> bisa edit data perusahaan</li>
+          </ul>
+        </div>
+        
+        <!-- Card 4: Kelola User -->
+        <div class="flow-card users">
+          <div class="card-header">
+            <span class="card-icon">👥</span>
+            <h2 class="card-title">Kelola User & Role</h2>
+          </div>
+          <p class="card-description">Kontrol hak akses bertingkat & manajemen pengguna</p>
+          <ul class="card-features">
+            <li><strong>it-admin:</strong> Kontrol penuh termasuk kelola user & data master</li>
+            <li><strong>finance-admin:</strong> Akses dokumen jatuh tempo & edit profil perusahaan</li>
+            <li><strong>logistik:</strong> Akses operasional delivery order</li>
+            <li><strong>CRUD User:</strong> Tambah, edit, hapus staf (khusus IT Admin)</li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>
